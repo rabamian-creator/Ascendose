@@ -836,6 +836,51 @@ h1,h2{letter-spacing:-0.02em}
 </div>
 </sc-if>
 <button type="button" onClick="{{ openIbForm }}" style="min-height: 46px; border: 1px dashed #22D3EE; border-radius: 12px; background: rgba(255,255,255,0.04); color: #22D3EE; font-size: 14px; font-weight: 600; cursor: pointer;">+ Enter InBody results</button>
+<div id="bDexa" style="padding: 12px; border-radius: 12px; border: 1px solid rgba(129,140,248,0.35); background: rgba(129,140,248,0.06); display: flex; flex-direction: column; gap: 10px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #AEB9D4;">DEXA SCAN</div>
+<sc-if value="{{ dxNone }}" hint-placeholder-val="{{ true }}"><div style="font-size: 13px; line-height: 1.5; color: #B4C0DA;">A DEXA (DXA) scan measures fat, lean and bone directly, for the whole body and each arm, leg and the trunk. Copy the numbers from your report; this app does not interpret them.</div></sc-if>
+<sc-if value="{{ dxHas }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; color: #B4C0DA;">{{ dxLast }}</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+<sc-for list="{{ dxTiles }}" as="dt2" hint-placeholder-count="4"><div style="padding: 10px; border-radius: 12px; border: 1px solid rgba(148,163,209,0.18); background: rgba(255,255,255,0.06); display: flex; flex-direction: column; gap: 2px; min-width: 0;"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: #AEB9D4;">{{ dt2.name }}</span><span style="font-size: 18px; font-weight: 700; color: #E6EEFF;">{{ dt2.value }}</span><span style="font-size: 12px; font-weight: 600; color: {{ dt2.dColor }};">{{ dt2.delta }}</span></div></sc-for>
+</div>
+<sc-if value="{{ dxHasRegions }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: #AEB9D4;"><span>BY REGION</span><span>FAT</span><span>LEAN</span></div>
+<sc-for list="{{ dxRegions }}" as="rg" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; font-size: 14px; color: #E6EEFF; padding: 4px 0; border-top: 1px solid rgba(148,163,209,0.12);"><span style="font-weight: 600;">{{ rg.name }}</span><span>{{ rg.fat }}</span><span>{{ rg.lean }}</span></div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ dxHasIdx }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; line-height: 1.55; color: #E6EEFF; white-space: pre-line;">{{ dxIdx }}</div></sc-if>
+<sc-if value="{{ dxHasCmp }}" hint-placeholder-val="{{ false }}"><div style="padding: 10px; border-radius: 10px; background: rgba(34,211,238,0.07); font-size: 13px; line-height: 1.55; color: #E6EEFF; white-space: pre-line;">{{ dxCmp }}</div></sc-if>
+<sc-if value="{{ dxHasRep }}" hint-placeholder-val="{{ false }}"><a href="{{ dxRepHref }}" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 600; color: #67E8F9;">Open the scan report ({{ dxRepName }})</a></sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #AEB9D4;">ALL SCANS</div>
+<sc-for list="{{ dxHist }}" as="dh" hint-placeholder-count="1"><div style="display: flex; align-items: center; gap: 8px; padding-top: 6px; border-top: 1px solid rgba(148,163,209,0.12);"><button type="button" onClick="{{ dh.edit }}" aria-label="Edit this scan" style="flex-grow: 1; min-width: 0; text-align: left; padding: 0; border: none; background: none; color: #E6EEFF; cursor: pointer; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 14px; font-weight: 700;">{{ dh.date }}</span><span style="font-size: 12px; color: #B4C0DA; line-height: 1.4;">{{ dh.line }}</span><span style="font-size: 12px; font-weight: 600; color: #67E8F9;">Edit</span></button><button type="button" onClick="{{ dh.remove }}" style="min-width: 44px; min-height: 36px; padding: 0 8px; border-radius: 8px; border: 1px solid #F87171; background: {{ dh.delBg }}; color: {{ dh.delFg }}; font-size: 13px; font-weight: 600; cursor: pointer;">{{ dh.delLabel }}</button></div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ dxFormClosed }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ openDx }}" style="min-height: 46px; border: 1px dashed #818CF8; border-radius: 12px; background: rgba(255,255,255,0.04); color: #A5B4FC; font-size: 14px; font-weight: 600; cursor: pointer;">+ Add DEXA scan</button></sc-if>
+<sc-if value="{{ dxFormOpen }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #A5B4FC;">{{ dxFormTitle }}</div>
+<div style="font-size: 13px; line-height: 1.5; color: #B4C0DA;">Fill in what your report shows and leave the rest blank. For lean mass use the Lean Mass column without bone (BMC) when the report has it. Bone mineral content is often in grams: divide by 453.6 for lb, or by 1000 for kg.</div>
+<div style="display: flex; flex-direction: column; gap: 6px;"><label for="dxDate" style="font-size: 13px; font-weight: 600; color: #B4C0DA;">Date of the scan</label><input id="dxDate" type="date" value="{{ dxDate }}" onChange="{{ onDxDate }}" style="height: 44px; box-sizing: border-box; padding: 0 10px; font-size: 16px; font-family: inherit; border: 1px solid rgba(148,163,209,0.35); border-radius: 12px; background: rgba(255,255,255,0.05); color: #E6EEFF;"></div>
+<div style="display: flex; flex-direction: column; gap: 6px;"><label for="dxClinic" style="font-size: 13px; font-weight: 600; color: #B4C0DA;">Clinic (optional)</label><input id="dxClinic" type="text" value="{{ dxClinic }}" onChange="{{ onDxClinic }}" style="height: 44px; box-sizing: border-box; padding: 0 10px; font-size: 16px; font-family: inherit; border: 1px solid rgba(148,163,209,0.35); border-radius: 12px; background: rgba(255,255,255,0.05); color: #E6EEFF;"></div>
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #AEB9D4;">TOTAL BODY</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;"><sc-for list="{{ dxFTot }}" as="xf" hint-placeholder-count="4"><div style="min-width: 0; display: flex; flex-direction: column; gap: 4px;"><label for="{{ xf.id }}" style="font-size: 12px; font-weight: 600; line-height: 1.3; color: #E6EEFF;">{{ xf.label }}</label><input id="{{ xf.id }}" type="number" inputmode="decimal" value="{{ xf.value }}" onChange="{{ xf.onChange }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 10px; font-size: 16px; font-family: inherit; border: 1px solid rgba(148,163,209,0.35); border-radius: 12px; background: rgba(255,255,255,0.05); color: #E6EEFF;"></div></sc-for></div>
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #AEB9D4;">BY REGION</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;"><sc-for list="{{ dxFReg }}" as="xf" hint-placeholder-count="4"><div style="min-width: 0; display: flex; flex-direction: column; gap: 4px;"><label for="{{ xf.id }}" style="font-size: 12px; font-weight: 600; line-height: 1.3; color: #E6EEFF;">{{ xf.label }}</label><input id="{{ xf.id }}" type="number" inputmode="decimal" value="{{ xf.value }}" onChange="{{ xf.onChange }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 10px; font-size: 16px; font-family: inherit; border: 1px solid rgba(148,163,209,0.35); border-radius: 12px; background: rgba(255,255,255,0.05); color: #E6EEFF;"></div></sc-for></div>
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #AEB9D4;">FAT DISTRIBUTION</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;"><sc-for list="{{ dxFFat }}" as="xf" hint-placeholder-count="4"><div style="min-width: 0; display: flex; flex-direction: column; gap: 4px;"><label for="{{ xf.id }}" style="font-size: 12px; font-weight: 600; line-height: 1.3; color: #E6EEFF;">{{ xf.label }}</label><input id="{{ xf.id }}" type="number" inputmode="decimal" value="{{ xf.value }}" onChange="{{ xf.onChange }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 10px; font-size: 16px; font-family: inherit; border: 1px solid rgba(148,163,209,0.35); border-radius: 12px; background: rgba(255,255,255,0.05); color: #E6EEFF;"></div></sc-for></div>
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #AEB9D4;">BONE AND REPORT</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;"><sc-for list="{{ dxFBone }}" as="xf" hint-placeholder-count="4"><div style="min-width: 0; display: flex; flex-direction: column; gap: 4px;"><label for="{{ xf.id }}" style="font-size: 12px; font-weight: 600; line-height: 1.3; color: #E6EEFF;">{{ xf.label }}</label><input id="{{ xf.id }}" type="number" inputmode="decimal" value="{{ xf.value }}" onChange="{{ xf.onChange }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 10px; font-size: 16px; font-family: inherit; border: 1px solid rgba(148,163,209,0.35); border-radius: 12px; background: rgba(255,255,255,0.05); color: #E6EEFF;"></div></sc-for></div>
+<sc-if value="{{ dxHasErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size: 13px; font-weight: 600; color: #F87171;">{{ dxErr }}</div></sc-if>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+<button type="button" onClick="{{ saveDx }}" style="height: 50px; border: none; border-radius: 12px; background: linear-gradient(135deg, #22D3EE, #818CF8); color: #04111F; font-size: 15px; font-weight: 600; cursor: pointer;">Save scan</button>
+<button type="button" onClick="{{ cancelDx }}" style="height: 50px; border: 1px solid rgba(148,163,209,0.35); border-radius: 12px; background: rgba(255,255,255,0.05); color: #E6EEFF; font-size: 15px; font-weight: 600; cursor: pointer;">Cancel</button>
+</div>
+</div>
+</sc-if>
+</div>
 <button type="button" onClick="{{ toggleBSetup }}" style="align-self: flex-start; min-height: 36px; padding: 0; border: none; background: none; color: #22D3EE; font-size: 13px; font-weight: 600; text-decoration: underline; cursor: pointer;">{{ bSetupLabel }}</button>
 <sc-if value="{{ bSetupOpen }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 6px;">
@@ -1814,7 +1859,7 @@ h1,h2{letter-spacing:-0.02em}
 (function () {
   'use strict';
   var STORE_KEY = 'compoundAtlas.v1';
-  var KEEP = ['plans', 'done', 'nextId', 'body', 'bunit', 'bsex', 'bheight', 'bmig', 'calcRoute', 'protocols', 'bbirth', 'bsfp', 'termsAt', 'sov', 'guides', 'snooze', 'reports', 'btin', 'b2x', 'sheets', 'labs', 'labCustom', 'labWatch', 'labSeen'];
+  var KEEP = ['plans', 'done', 'nextId', 'body', 'bunit', 'bsex', 'bheight', 'bmig', 'calcRoute', 'protocols', 'bbirth', 'bsfp', 'termsAt', 'sov', 'guides', 'snooze', 'reports', 'btin', 'b2x', 'sheets', 'labs', 'labCustom', 'labWatch', 'labSeen', 'dexa'];
   function DCLogic(props) { this.props = props || {}; this.state = {}; }
   var localTs = 0;
   try { localTs = +localStorage.getItem(STORE_KEY + '.ts') || 0; } catch (e) {}
@@ -3894,9 +3939,137 @@ class Component extends window.DCLogic {
       var nIb = entries.filter(function (e) { return IB.some(function (x) { return parseFloat(e[x[0]]) > 0; }); }).length;
       bodyPanel.ibLast = le ? 'Latest test ' + fmtLong(parseKey(le.date)) + (le.ib_time ? ' at ' + le.ib_time : '') + (le.ib_model ? ' · ' + le.ib_model : '') + ' · ' + nIb + ' test' + (nIb === 1 ? '' : 's') + ' saved' : '';
     })();
+    // ---- DEXA scans (v48): the user's own scan numbers; height-based indices use the height saved in the app ----
+    (function () {
+      var DXF = [
+        ['tw', 'Total mass (scanner)', 'm', 'tot'], ['pbf', 'Total body fat %', '%', 'tot'], ['fm', 'Total fat mass', 'm', 'tot'], ['lm', 'Total lean mass (no bone)', 'm', 'tot'], ['bmc', 'Bone mineral content (BMC)', 'm', 'tot'],
+        ['la_f', 'Left arm fat', 'm', 'reg'], ['la_l', 'Left arm lean', 'm', 'reg'], ['ra_f', 'Right arm fat', 'm', 'reg'], ['ra_l', 'Right arm lean', 'm', 'reg'], ['tr_f', 'Trunk fat', 'm', 'reg'], ['tr_l', 'Trunk lean', 'm', 'reg'],
+        ['ll_f', 'Left leg fat', 'm', 'reg'], ['ll_l', 'Left leg lean', 'm', 'reg'], ['rl_f', 'Right leg fat', 'm', 'reg'], ['rl_l', 'Right leg lean', 'm', 'reg'],
+        ['and_p', 'Android % fat', '%', 'fat'], ['gyn_p', 'Gynoid % fat', '%', 'fat'], ['ag', 'Android/Gynoid ratio', '', 'fat'], ['vat', 'Est. VAT mass (visceral fat)', 'g', 'fat'],
+        ['bmd', 'Total BMD', 'g/cm\u00b2', 'bone'], ['tsc', 'Total T-score', '', 'bone'], ['zsc', 'Total Z-score', '', 'bone'], ['htrep', 'Height printed on the report', 'in', 'bone']
+      ];
+      var DXK = {}; DXF.forEach(function (x) { DXK[x[0]] = x; });
+      var SIGNED = { tsc: 1, zsc: 1 };
+      var uOf = function (k) { return DXK[k][2] === 'm' ? wU : DXK[k][2]; };
+      var num = function (v) { var n = parseFloat(v); return isNaN(n) ? null : n; };
+      var r1 = function (n) { return Math.round(n * 10) / 10; }, r2 = function (n) { return Math.round(n * 100) / 100; };
+      var mShow = function (lb) { return r1(lb * outW); };
+      var scans = (s.dexa || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      var F = s.dxF;
+      var setF = function (patch) { var n = {}; for (var k in F) n[k] = F[k]; for (var k2 in patch) n[k2] = patch[k2]; self.setState({ dxF: n, dxErr: '' }); };
+      var formOf = function (sc) {
+        var o = { id: sc ? sc.id : '', date: sc ? sc.date : todayKey, clinic: sc ? (sc.clinic || '') : '', vals: {} };
+        DXF.forEach(function (x) { var v = sc && sc.v ? num(sc.v[x[0]]) : null; o.vals[x[0]] = v === null ? '' : String(x[2] === 'm' ? mShow(v) : v); });
+        return o;
+      };
+      var pctOf = function (sc) { var v = sc.v || {}, p = num(v.pbf); if (p !== null && p > 0) return p; var fm = num(v.fm), tw = num(v.tw); return fm > 0 && tw > 0 ? r1(fm / tw * 100) : 0; };
+      var hm = htOk ? htIn * 0.0254 : 0;
+      var perH2 = function (lb) { return hm && lb > 0 ? r2(lb * 0.453592 / (hm * hm)) : 0; };
+      var limbLean = function (v) { var t = 0; for (var i = 0, ks = ['la_l', 'ra_l', 'll_l', 'rl_l']; i < ks.length; i++) { var n = num(v[ks[i]]); if (!(n > 0)) return 0; t += n; } return t; };
+      // nearest home-method entry within 14 days of the scan
+      var nearest = function (key, k) {
+        var d0 = parseKey(key), best = null, bd = 99;
+        entries.forEach(function (e) { var v = getV(e, k); if (!(v > 0)) return; var dd = Math.abs(Math.round((parseKey(e.date) - d0) / 86400000)); if (dd <= 14 && dd < bd) { bd = dd; best = { v: v, date: e.date, days: dd }; } });
+        return best;
+      };
+      var mTxt = function (lb) { return lb > 0 ? mShow(lb) + ' ' + wU : '\u2014'; };
+      bodyPanel.dxHas = scans.length > 0; bodyPanel.dxNone = scans.length === 0;
+      bodyPanel.dxTiles = []; bodyPanel.dxRegions = []; bodyPanel.dxIdx = ''; bodyPanel.dxCmp = ''; bodyPanel.dxLast = ''; bodyPanel.dxHasRep = false; bodyPanel.dxRepHref = ''; bodyPanel.dxHasRegions = false; bodyPanel.dxHasCmp = false; bodyPanel.dxHasIdx = false;
+      if (scans.length) {
+        var L = scans[scans.length - 1], P = scans.length > 1 ? scans[scans.length - 2] : null, v = L.v || {}, pv = P ? (P.v || {}) : null;
+        bodyPanel.dxLast = 'Latest scan ' + fmtLong(parseKey(L.date)) + ', ' + parseKey(L.date).getFullYear() + (L.clinic ? ' \u00b7 ' + L.clinic : '') + ' \u00b7 ' + scans.length + ' scan' + (scans.length === 1 ? '' : 's') + ' saved';
+        var tile = function (name, cur, prev, unit, upGood, fmt) {
+          var d = cur > 0 && prev > 0 ? r1(cur - prev) : null;
+          return { name: name, value: cur > 0 ? fmt(cur) : '\u2014', delta: d === null ? (P ? 'not in last scan' : 'first scan') : (d < 0 ? '\u2193 ' + Math.abs(d) : d > 0 ? '\u2191 ' + d : '\u00b10') + unit + ' since last scan', dColor: d === null || d === 0 ? '#AEB9D4' : ((d > 0) === upGood ? '#34D399' : '#F87171') };
+        };
+        var pc = pctOf(L), ppc = P ? pctOf(P) : 0;
+        bodyPanel.dxTiles = [
+          tile('Body fat %', pc, ppc, ' pts', false, function (x) { return x + '%'; }),
+          tile('Fat mass', num(v.fm) > 0 ? mShow(num(v.fm)) : 0, pv && num(pv.fm) > 0 ? mShow(num(pv.fm)) : 0, ' ' + wU, false, function (x) { return x + ' ' + wU; }),
+          tile('Lean mass (no bone)', num(v.lm) > 0 ? mShow(num(v.lm)) : 0, pv && num(pv.lm) > 0 ? mShow(num(pv.lm)) : 0, ' ' + wU, true, function (x) { return x + ' ' + wU; }),
+          tile('Visceral fat (VAT)', num(v.vat) || 0, pv ? (num(pv.vat) || 0) : 0, ' g', false, function (x) { return x + ' g'; })
+        ];
+        var REG = [['Left arm', 'la'], ['Right arm', 'ra'], ['Trunk', 'tr'], ['Left leg', 'll'], ['Right leg', 'rl']];
+        bodyPanel.dxRegions = REG.filter(function (g) { return num(v[g[1] + '_f']) > 0 || num(v[g[1] + '_l']) > 0; }).map(function (g) { return { name: g[0], fat: mTxt(num(v[g[1] + '_f'])), lean: mTxt(num(v[g[1] + '_l'])) }; });
+        bodyPanel.dxHasRegions = bodyPanel.dxRegions.length > 0;
+        var idx = [];
+        if (num(v.bmc) > 0) idx.push('Bone mineral content: ' + mTxt(num(v.bmc)));
+        if (num(v.and_p) > 0 || num(v.gyn_p) > 0) idx.push('Android ' + (num(v.and_p) || '\u2014') + '% fat \u00b7 Gynoid ' + (num(v.gyn_p) || '\u2014') + '% fat' + (num(v.ag) > 0 ? ' \u00b7 A/G ratio ' + num(v.ag) : ''));
+        else if (num(v.ag) > 0) idx.push('Android/Gynoid ratio: ' + num(v.ag));
+        if (num(v.bmd) > 0 || num(v.tsc) !== null || num(v.zsc) !== null) idx.push('Bone density: ' + (num(v.bmd) > 0 ? num(v.bmd) + ' g/cm\u00b2' : '') + (num(v.tsc) !== null ? ' \u00b7 T-score ' + num(v.tsc) : '') + (num(v.zsc) !== null ? ' \u00b7 Z-score ' + num(v.zsc) : ''));
+        if (hm) {
+          var hx = [];
+          var wt = num(v.tw); if (wt > 0) hx.push('BMI (scanner mass) ' + r1(703 * wt / (htIn * htIn)));
+          if (num(v.fm) > 0) hx.push('Fat mass/height\u00b2 ' + perH2(num(v.fm)));
+          if (num(v.lm) > 0) hx.push('Lean/height\u00b2 ' + perH2(num(v.lm)));
+          var ll = limbLean(v); if (ll > 0) hx.push('Arm + leg lean/height\u00b2 ' + perH2(ll));
+          if (hx.length) idx.push('Using your height in the app (' + Math.floor(htIn / 12) + ' ft ' + r1(htIn % 12) + ' in), kg/m\u00b2: ' + hx.join(' \u00b7 '));
+          var hr = num(v.htrep); if (hr > 0 && Math.abs(hr - htIn) >= 0.5) idx.push('Note: the report used a height of ' + hr + ' in; your height in the app is ' + r1(htIn) + ' in. Only BMI and the per-height\u00b2 numbers change with height; the scan\u2019s fat, lean and bone amounts do not. The numbers above use your height in the app.');
+        } else idx.push('Set your height (Body \u203a Height and birth year) to see BMI and the per-height\u00b2 numbers.');
+        bodyPanel.dxIdx = idx.join('\n'); bodyPanel.dxHasIdx = idx.length > 0;
+        if (pc > 0) {
+          var cm = [];
+          [['bf', 'Navy tape'], ['sf', 'Caliper ' + sfp + '-site'], ['ib_pbf', 'InBody']].forEach(function (m) {
+            var n = nearest(L.date, m[0]); if (!n) return; var d = r1(n.v - pc);
+            cm.push(m[1] + ' ' + n.v + '% (' + fmtShort(parseKey(n.date)) + (n.days ? ', ' + n.days + ' day' + (n.days === 1 ? '' : 's') + ' away' : ', same day') + '): ' + (d > 0 ? '+' : '') + d + ' pts vs DEXA');
+          });
+          bodyPanel.dxCmp = cm.length ? 'DEXA ' + pc + '% compared with your home methods taken within 2 weeks of the scan:\n' + cm.join('\n') + '\nThe method closest to DEXA is the one that tracks best for your body. Compare each method with itself over time.' : 'No tape, caliper or InBody entry within 2 weeks of this scan to compare with.';
+          bodyPanel.dxHasCmp = true;
+        }
+        if (!window.ASC_SITE) {
+          var rep = (s.reports || []).filter(function (r) { return r.kind === 'dexa' && r.date === L.date; })[0];
+          if (rep) { bodyPanel.dxHasRep = true; bodyPanel.dxRepHref = '/_blob/' + rep.id; bodyPanel.dxRepName = rep.name; }
+        }
+      }
+      bodyPanel.dxRepName = bodyPanel.dxRepName || '';
+      bodyPanel.dxHist = scans.slice().reverse().map(function (sc, j, arr) {
+        var vv = sc.v || {}, prev = arr[j + 1], p = pctOf(sc), pp = prev ? pctOf(prev) : 0;
+        var parts = [];
+        if (p > 0) parts.push('Body fat ' + p + '%' + (pp > 0 ? ' (' + (p - pp > 0 ? '+' : '') + r1(p - pp) + ' pts)' : ''));
+        if (num(vv.fm) > 0) parts.push('Fat ' + mTxt(num(vv.fm)));
+        if (num(vv.lm) > 0) parts.push('Lean ' + mTxt(num(vv.lm)));
+        if (num(vv.tw) > 0) parts.push('Total ' + mTxt(num(vv.tw)));
+        if (num(vv.vat) > 0) parts.push('VAT ' + num(vv.vat) + ' g');
+        var dt = parseKey(sc.date);
+        return { date: fmtLong(dt) + ', ' + dt.getFullYear() + (sc.clinic ? ' \u00b7 ' + sc.clinic : ''), line: parts.join(' \u00b7 ') || 'No values',
+          edit: function () { self.setState({ dxF: formOf(sc), dxErr: '' }); setTimeout(function () { try { var el = document.getElementById('dxDate'); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }, 40); },
+          delLabel: armLbl('dx' + sc.id, 'Delete', 'Tap again'), delBg: armBg('dx' + sc.id), delFg: armFg('dx' + sc.id),
+          remove: twoTap('dx' + sc.id, function () { self.setState({ dexa: (self.state.dexa || []).filter(function (x) { return x.id !== sc.id; }) }); }) };
+      });
+      bodyPanel.dxHasHist = scans.length > 0;
+      bodyPanel.dxFormOpen = !!F; bodyPanel.dxFormClosed = !F;
+      bodyPanel.dxFormTitle = F && F.id ? 'EDIT DEXA SCAN' : 'NEW DEXA SCAN \u00b7 COPY FROM THE REPORT';
+      bodyPanel.openDx = function () { self.setState({ dxF: formOf(null), dxErr: '' }); setTimeout(function () { try { var el = document.getElementById('dxDate'); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }, 40); };
+      bodyPanel.dxHasErr = !!s.dxErr; bodyPanel.dxErr = s.dxErr || '';
+      bodyPanel.dxDate = F ? F.date : ''; bodyPanel.dxClinic = F ? F.clinic : '';
+      bodyPanel.onDxDate = function (e) { setF({ date: e.target.value }); };
+      bodyPanel.onDxClinic = function (e) { setF({ clinic: String(e.target.value || '').slice(0, 80) }); };
+      var grp = function (g) { return DXF.filter(function (x) { return x[3] === g; }).map(function (x) { var u = uOf(x[0]); return { id: 'dx_' + x[0], label: x[1] + (u ? ' (' + u + ')' : ''), value: F ? F.vals[x[0]] : '', onChange: function (e) { var nv = {}; for (var k in F.vals) nv[k] = F.vals[k]; nv[x[0]] = e.target.value; setF({ vals: nv }); } }; }); };
+      bodyPanel.dxFTot = F ? grp('tot') : []; bodyPanel.dxFReg = F ? grp('reg') : []; bodyPanel.dxFFat = F ? grp('fat') : []; bodyPanel.dxFBone = F ? grp('bone') : [];
+      bodyPanel.cancelDx = function () { self.setState({ dxF: null, dxErr: '' }); };
+      bodyPanel.saveDx = function () {
+        var f = self.state.dxF; if (!f) return;
+        if (!parseKey(f.date)) { self.setState({ dxErr: 'Pick the date of the scan.' }); return; }
+        if (f.date > todayKey) { self.setState({ dxErr: 'The scan date can\u2019t be in the future.' }); return; }
+        var out = {}, any = false, bad = '';
+        DXF.forEach(function (x) {
+          var raw = String(f.vals[x[0]] == null ? '' : f.vals[x[0]]).trim(); if (raw === '') return;
+          var n = parseFloat(raw); if (isNaN(n) || (!SIGNED[x[0]] && n < 0)) { bad = x[1]; return; }
+          if (x[0] === 'pbf' || x[0] === 'and_p' || x[0] === 'gyn_p') { if (n > 80) { bad = x[1]; return; } }
+          out[x[0]] = x[2] === 'm' ? String(Math.round(n * inW * 100) / 100) : raw; any = true;
+        });
+        if (bad) { self.setState({ dxErr: 'Check this number: ' + bad + '.' }); return; }
+        if (!any) { self.setState({ dxErr: 'Enter at least one number from the report.' }); return; }
+        var list = (self.state.dexa || []).slice(), id = f.id;
+        if (!id) { var same = list.filter(function (x) { return x.date === f.date; })[0]; if (same) id = same.id; }
+        var rec = { id: id || ('dx' + Date.now().toString(36)), date: f.date, clinic: f.clinic || '', v: out, saved: new Date().toISOString() };
+        list = list.filter(function (x) { return x.id !== rec.id; }).concat([rec]);
+        self.setState({ dexa: list, dxF: null, dxErr: '' });
+      };
+    })();
     // ---- uploaded reports (stored as artifact assets; the id lives in s.reports) ----
     (function () {
-      var REPK = [['inbody', 'InBody'], ['caliper', 'Caliper'], ['mfp', 'MyFitnessPal'], ['hevy', 'Hevy'], ['apple', 'Apple Health'], ['other', 'Other']];
+      var REPK = [['inbody', 'InBody'], ['dexa', 'DEXA'], ['caliper', 'Caliper'], ['mfp', 'MyFitnessPal'], ['hevy', 'Hevy'], ['apple', 'Apple Health'], ['other', 'Other']];
       var kindName = {}; REPK.forEach(function (x) { kindName[x[0]] = x[1]; });
       var rk = kindName[s.repKind] ? s.repKind : 'inbody', rdate = parseKey(s.repDate) ? s.repDate : todayKey;
       var useAssets = function () { return window.claude && window.claude.use ? Promise.resolve(window.claude.use('assets')) : Promise.resolve(null); };
@@ -4783,7 +4956,7 @@ function atlasExtras(comp, example, save) {
     eraseNote: s.arm === 'erase' ? 'This erases all plans, marked doses, site picks, body measurements, lab results and report photos, My protocol notes and saved guides' + (SITE ? ' on this phone' : ', on every synced device') + '. Tap again within 6 seconds to confirm.' : '', hasEraseNote: s.arm === 'erase',
     resetAll: function () {
       if (comp.state.arm !== 'erase') { comp.setState({ arm: 'erase' }); setTimeout(function () { if (comp.state.arm === 'erase') comp.setState({ arm: null }); }, 6000); return; }
-      comp.setState({ arm: null, plans: [], done: {}, sov: {}, body: [], protocols: {}, guides: {}, sheets: {}, labs: [], labCustom: [], labWatch: [], labSeen: '', labF: null, labTest: null, nextId: 101, form: null, chg: null, cu: null, sup: null, bform: null, calView: null, openPlan: null, mapOpen: null });
+      comp.setState({ arm: null, plans: [], done: {}, sov: {}, body: [], protocols: {}, guides: {}, sheets: {}, labs: [], labCustom: [], labWatch: [], labSeen: '', labF: null, labTest: null, dexa: [], dxF: null, nextId: 101, form: null, chg: null, cu: null, sup: null, bform: null, calView: null, openPlan: null, mapOpen: null });
       try { if (window.__labDB) window.__labDB.clear().catch(function () {}); } catch (e) {}
       say(SITE ? 'All data erased from this phone.' : 'All data erased (on every synced device).');
     },
@@ -4807,7 +4980,7 @@ function atlasExtras(comp, example, save) {
       }, none);
     },
     exportData: function () {
-      var data = JSON.stringify({ app: 'ascendose', version: 1, saved: new Date().toISOString(), plans: s.plans || [], done: s.done || {}, body: s.body || [], nextId: s.nextId, bunit: s.bunit, bsex: s.bsex, bheight: s.bheight, bbirth: s.bbirth || '', bsfp: s.bsfp || '3', protocols: s.protocols || {}, sov: s.sov || {}, guides: s.guides || {}, reports: s.reports || [], sheets: s.sheets || {}, btin: s.btin || '', b2x: !!s.b2x, labs: s.labs || [], labCustom: s.labCustom || [], labWatch: s.labWatch || [], labSeen: s.labSeen || '', snooze: s.snooze || {} }, null, 2);
+      var data = JSON.stringify({ app: 'ascendose', version: 1, saved: new Date().toISOString(), plans: s.plans || [], done: s.done || {}, body: s.body || [], nextId: s.nextId, bunit: s.bunit, bsex: s.bsex, bheight: s.bheight, bbirth: s.bbirth || '', bsfp: s.bsfp || '3', protocols: s.protocols || {}, sov: s.sov || {}, guides: s.guides || {}, reports: s.reports || [], sheets: s.sheets || {}, btin: s.btin || '', b2x: !!s.b2x, labs: s.labs || [], labCustom: s.labCustom || [], labWatch: s.labWatch || [], labSeen: s.labSeen || '', snooze: s.snooze || {}, dexa: s.dexa || [] }, null, 2);
       var nd = new Date(), name = 'ascendose-backup-' + nd.getFullYear() + '-' + ('0' + (nd.getMonth() + 1)).slice(-2) + '-' + ('0' + nd.getDate()).slice(-2) + '.json';
       var fallback = function () {
         try { navigator.clipboard.writeText(data).then(function () { say('Backup copied to the clipboard. Paste it into Notes to keep it.'); }, function () { say('Could not save or copy the backup here.'); }); }
@@ -4837,7 +5010,7 @@ function atlasExtras(comp, example, save) {
         try {
           var o = JSON.parse(r.result);
           if (!o || (o.app !== 'compound-atlas' && o.app !== 'ascendose') || !Array.isArray(o.plans)) throw new Error('bad');
-          comp.setState({ plans: o.plans.slice(), done: o.done || {}, body: o.body || [], nextId: Math.max.apply(null, [o.nextId || 101].concat(o.plans.map(function (x) { return (x && x.id) || 0; }))), bunit: o.bunit || 'us', bsex: o.bsex || 'male', bheight: o.bheight || '', bbirth: o.bbirth || '', bsfp: o.bsfp || '3', protocols: o.protocols || {}, sov: o.sov || {}, guides: o.guides || {}, sheets: o.sheets || {}, reports: o.reports || [], btin: o.btin || '', b2x: !!o.b2x, labs: o.labs || [], labCustom: o.labCustom || [], labWatch: o.labWatch || [], labSeen: o.labSeen || '', snooze: o.snooze || {} });
+          comp.setState({ plans: o.plans.slice(), done: o.done || {}, body: o.body || [], nextId: Math.max.apply(null, [o.nextId || 101].concat(o.plans.map(function (x) { return (x && x.id) || 0; }))), bunit: o.bunit || 'us', bsex: o.bsex || 'male', bheight: o.bheight || '', bbirth: o.bbirth || '', bsfp: o.bsfp || '3', protocols: o.protocols || {}, sov: o.sov || {}, guides: o.guides || {}, sheets: o.sheets || {}, reports: o.reports || [], btin: o.btin || '', b2x: !!o.b2x, labs: o.labs || [], labCustom: o.labCustom || [], labWatch: o.labWatch || [], labSeen: o.labSeen || '', snooze: o.snooze || {}, dexa: Array.isArray(o.dexa) ? o.dexa : [] });
           say('Backup restored.');
         } catch (err) { say('That file is not an Ascendose backup.'); }
         e.target.value = '';
