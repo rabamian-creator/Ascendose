@@ -881,6 +881,31 @@ h1,h2{letter-spacing:-0.02em}
 </div>
 </sc-if>
 </div>
+<div id="bCmp" style="padding: 12px; border-radius: 12px; border: 1px solid rgba(34,211,238,0.35); background: rgba(34,211,238,0.05); display: flex; flex-direction: column; gap: 10px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #AEB9D4;">COMPARE METHODS</div>
+<div role="group" aria-label="What to compare" style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-for list="{{ cmpMetrics }}" as="cm" hint-placeholder-count="3"><button type="button" onClick="{{ cm.pick }}" aria-pressed="{{ cm.pressed }}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{ cm.bd }}; background: {{ cm.bg }}; color: {{ cm.fg }}; font-size: 13px; font-weight: 600; cursor: pointer;">{{ cm.label }}</button></sc-for></div>
+<div role="group" aria-label="View" style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-for list="{{ cmpViews }}" as="cm" hint-placeholder-count="2"><button type="button" onClick="{{ cm.pick }}" aria-pressed="{{ cm.pressed }}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{ cm.bd }}; background: {{ cm.bg }}; color: {{ cm.fg }}; font-size: 13px; font-weight: 600; cursor: pointer;">{{ cm.label }}</button></sc-for></div>
+<sc-if value="{{ cmpHasCalNote }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; line-height: 1.5; color: #FCD34D;">{{ cmpCalNote }}</div></sc-if>
+<sc-if value="{{ cmpHasChart }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 320 186" role="img" aria-label="Chart comparing methods" style="display: block; width: 100%; height: auto;">
+<sc-for list="{{ cmp.yLab }}" as="yl"><line x1="40" y1="{{ yl.gy }}" x2="308" y2="{{ yl.gy }}" stroke="rgba(148,163,209,0.14)" stroke-width="1"></line><text x="35" y="{{ yl.y }}" text-anchor="end" font-size="9" fill="#AEB9D4">{{ yl.t }}</text></sc-for>
+<sc-for list="{{ cmp.series }}" as="sr"><path d="{{ sr.d }}" fill="none" stroke="{{ sr.c }}" stroke-width="{{ sr.w }}" stroke-dasharray="{{ sr.dash }}" stroke-linejoin="round" stroke-linecap="round"></path></sc-for>
+<sc-for list="{{ cmp.pts }}" as="pt"><circle cx="{{ pt.cx }}" cy="{{ pt.cy }}" r="{{ pt.r }}" fill="{{ pt.c }}" stroke="{{ pt.st }}" stroke-width="{{ pt.sw }}"></circle></sc-for>
+<sc-for list="{{ cmp.xLab }}" as="xl"><text x="{{ xl.x }}" y="180" text-anchor="{{ xl.a }}" font-size="9" fill="#AEB9D4">{{ xl.t }}</text></sc-for>
+</svg>
+</sc-if>
+<sc-if value="{{ cmpNoChart }}" hint-placeholder-val="{{ true }}"><div style="font-size: 13px; line-height: 1.5; color: #B4C0DA;">Add tape, caliper, InBody or DEXA results to compare them here. Turn methods back on below if you hid them all.</div></sc-if>
+<div role="group" aria-label="Show or hide methods" style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-for list="{{ cmpLegend }}" as="lg" hint-placeholder-count="4"><button type="button" onClick="{{ lg.toggle }}" aria-pressed="{{ lg.pressed }}" style="min-height: 34px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(148,163,209,0.3); background: rgba(255,255,255,0.05); color: #E6EEFF; font-size: 12px; font-weight: 600; cursor: pointer; opacity: {{ lg.op }}; display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ lg.c }}; flex: none;"></span>{{ lg.name }}</button></sc-for></div>
+<div style="font-size: 12px; color: #8E9AB8;">Tap a method to hide or show it. DEXA = large dots with a white ring.</div>
+<sc-if value="{{ cmpHasRows }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #AEB9D4;">LATEST FROM EACH METHOD</div>
+<sc-for list="{{ cmpRows }}" as="cr" hint-placeholder-count="4"><div style="display: flex; gap: 10px; padding-top: 6px; border-top: 1px solid rgba(148,163,209,0.12);"><span style="width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: {{ cr.c }}; flex: none;"></span><div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;"><div style="display: flex; justify-content: space-between; gap: 8px;"><span style="font-size: 14px; font-weight: 700; color: #E6EEFF;">{{ cr.name }}</span><span style="font-size: 15px; font-weight: 700; color: #E6EEFF;">{{ cr.val }}</span></div><span style="font-size: 12px; color: #AEB9D4;">{{ cr.date }}</span><span style="font-size: 12px; font-weight: 600; color: {{ cr.chgC }};">{{ cr.chg }}</span><span style="font-size: 12px; color: #B4C0DA;">{{ cr.gap }}</span></div></div></sc-for>
+</div>
+</sc-if>
+<div style="padding: 10px; border-radius: 10px; background: rgba(255,255,255,0.05); font-size: 13px; line-height: 1.55; color: #E6EEFF; white-space: pre-line;">{{ cmpAgree }}</div>
+<div style="font-size: 12px; line-height: 1.5; color: #8E9AB8;">{{ cmpFoot }}</div>
+</div>
 <button type="button" onClick="{{ toggleBSetup }}" style="align-self: flex-start; min-height: 36px; padding: 0; border: none; background: none; color: #22D3EE; font-size: 13px; font-weight: 600; text-decoration: underline; cursor: pointer;">{{ bSetupLabel }}</button>
 <sc-if value="{{ bSetupOpen }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 6px;">
@@ -1859,7 +1884,7 @@ h1,h2{letter-spacing:-0.02em}
 (function () {
   'use strict';
   var STORE_KEY = 'compoundAtlas.v1';
-  var KEEP = ['plans', 'done', 'nextId', 'body', 'bunit', 'bsex', 'bheight', 'bmig', 'calcRoute', 'protocols', 'bbirth', 'bsfp', 'termsAt', 'sov', 'guides', 'snooze', 'reports', 'btin', 'b2x', 'sheets', 'labs', 'labCustom', 'labWatch', 'labSeen', 'dexa'];
+  var KEEP = ['plans', 'done', 'nextId', 'body', 'bunit', 'bsex', 'bheight', 'bmig', 'calcRoute', 'protocols', 'bbirth', 'bsfp', 'termsAt', 'sov', 'guides', 'snooze', 'reports', 'btin', 'b2x', 'sheets', 'labs', 'labCustom', 'labWatch', 'labSeen', 'dexa', 'cmpM', 'cmpCal', 'cmpHide'];
   function DCLogic(props) { this.props = props || {}; this.state = {}; }
   var localTs = 0;
   try { localTs = +localStorage.getItem(STORE_KEY + '.ts') || 0; } catch (e) {}
@@ -4066,6 +4091,118 @@ class Component extends window.DCLogic {
         list = list.filter(function (x) { return x.id !== rec.id; }).concat([rec]);
         self.setState({ dexa: list, dxF: null, dxErr: '' });
       };
+    })();
+    // ---- Compare methods (v49): body fat %, fat mass, fat-free mass from tape (Navy), RFM, caliper, InBody and DEXA on one chart ----
+    (function () {
+      var num = function (v) { var n = parseFloat(v); return isNaN(n) ? null : n; };
+      var r1 = function (n) { return Math.round(n * 10) / 10; };
+      var metric = s.cmpM || 'pct', cal = !!s.cmpCal, hide = s.cmpHide || {};
+      var isF = bsex !== 'male';
+      // weight for an entry: its own scale weight, else the nearest scale weight within 7 days
+      var wAt = function (key) {
+        var d0 = parseKey(key), best = 0, bd = 99;
+        entries.forEach(function (e) { var w = getV(e, 'weight'); if (!(w > 0)) return; var dd = Math.abs(Math.round((parseKey(e.date) - d0) / 86400000)); if (dd <= 7 && dd < bd) { bd = dd; best = w; } });
+        return best;
+      };
+      var M = [
+        { k: 'tape', name: 'Tape (Navy)', c: '#22D3EE' },
+        { k: 'rfm', name: 'RFM (waist)', c: '#FBBF24' },
+        { k: 'cal', name: 'Caliper ' + sfp + '-site', c: '#F472B6' },
+        { k: 'ib', name: 'InBody', c: '#34D399' },
+        { k: 'dx', name: 'DEXA', c: '#C4B5FD' }
+      ];
+      var fromPct = function (key, p) { if (!(p > 0)) return null; if (metric === 'pct') return p; var w = wAt(key); if (!(w > 0)) return null; var f = w * p / 100; return metric === 'fat' ? r1(f) : r1(w - f); };
+      var pts = { tape: [], rfm: [], cal: [], ib: [], dx: [] };
+      entries.forEach(function (e) {
+        var bf = getV(e, 'bf'), v1 = fromPct(e.date, bf); if (v1 !== null) pts.tape.push({ d: e.date, v: v1 });
+        var wa = parseFloat(e.waist);
+        if (wa > 0 && htOk) { var rf = r1(64 - 20 * htIn / wa + (isF ? 12 : 0)); var v2 = rf > 0 && rf < 70 ? fromPct(e.date, rf) : null; if (v2 !== null) pts.rfm.push({ d: e.date, v: v2 }); }
+        var sf = getV(e, 'sf'), v3 = fromPct(e.date, sf); if (v3 !== null) pts.cal.push({ d: e.date, v: v3 });
+        var ip = getV(e, 'ib_pbf'), iv = null;
+        if (metric === 'pct') iv = ip > 0 ? ip : null;
+        else if (metric === 'fat') { var ifm = getV(e, 'ib_bfm'); iv = ifm > 0 ? ifm : (ip > 0 && getV(e, 'ib_w') > 0 ? r1(getV(e, 'ib_w') * ip / 100) : null); }
+        else { var iff = getV(e, 'ib_ffm'); iv = iff > 0 ? iff : (ip > 0 && getV(e, 'ib_w') > 0 ? r1(getV(e, 'ib_w') * (1 - ip / 100)) : null); }
+        if (iv !== null) pts.ib.push({ d: e.date, v: iv });
+      });
+      (s.dexa || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }).forEach(function (sc) {
+        var v = sc.v || {}, tw = num(v.tw), fm = num(v.fm), p = num(v.pbf); if (!(p > 0) && fm > 0 && tw > 0) p = fm / tw * 100;
+        var val = null;
+        if (metric === 'pct') val = p > 0 ? r1(p) : null;
+        else if (metric === 'fat') val = fm > 0 ? r1(fm * outW) : null;
+        else val = tw > 0 && fm > 0 ? r1((tw - fm) * outW) : (num(v.lm) > 0 && num(v.bmc) > 0 ? r1((num(v.lm) + num(v.bmc)) * outW) : null);
+        if (val !== null) pts.dx.push({ d: sc.date, v: val });
+      });
+      // gap to DEXA: pair each method with the most recent DEXA scan that has a reading of that method within 14 days
+      var gap = {}, gapInfo = {};
+      M.forEach(function (m) {
+        if (m.k === 'dx') return;
+        for (var i = pts.dx.length - 1; i >= 0; i--) {
+          var D = pts.dx[i], d0 = parseKey(D.d), best = null, bd = 99;
+          pts[m.k].forEach(function (q) { var dd = Math.abs(Math.round((parseKey(q.d) - d0) / 86400000)); if (dd <= 14 && dd < bd) { bd = dd; best = q; } });
+          if (best) { gap[m.k] = r1(best.v - D.v); gapInfo[m.k] = { dx: D.d, at: best.d }; break; }
+        }
+      });
+      var hasDx = pts.dx.length > 0, canCal = Object.keys(gap).length > 0, useCal = cal && canCal;
+      var adj = function (k, v) { return useCal && gap[k] !== undefined ? r1(v - gap[k]) : v; };
+      var unit = metric === 'pct' ? '%' : ' ' + wU;
+      var fmtV = function (v) { return v + unit; };
+      var dU = metric === 'pct' ? ' pts' : unit;
+      var series = M.map(function (m) { return { m: m, list: pts[m.k].map(function (q) { return { d: q.d, v: adj(m.k, q.v) }; }), on: !hide[m.k] && pts[m.k].length > 0 && (!useCal || m.k === 'dx' || gap[m.k] !== undefined) }; });
+      var shown = series.filter(function (x) { return x.on; });
+      var all = []; shown.forEach(function (x) { x.list.forEach(function (q) { all.push(q); }); });
+      var cp = { hasChart: all.length > 0, series: [], pts: [], yLab: [], xLab: [] };
+      if (all.length) {
+        var X0 = 40, X1 = 308, Y0 = 14, Y1 = 162;
+        var t0 = Math.min.apply(null, all.map(function (q) { return parseKey(q.d).getTime(); })), t1 = Math.max.apply(null, all.map(function (q) { return parseKey(q.d).getTime(); }));
+        if (t1 - t0 < 7 * 86400000) { t0 -= 3.5 * 86400000; t1 += 3.5 * 86400000; }
+        var lo = Math.min.apply(null, all.map(function (q) { return q.v; })), hi = Math.max.apply(null, all.map(function (q) { return q.v; }));
+        var pad = Math.max((hi - lo) * 0.12, metric === 'pct' ? 1 : 2); lo = Math.floor(lo - pad); hi = Math.ceil(hi + pad);
+        var X = function (key) { return Math.round((X0 + (parseKey(key).getTime() - t0) / (t1 - t0) * (X1 - X0)) * 10) / 10; };
+        var Y = function (v) { return Math.round((Y1 - (v - lo) / (hi - lo) * (Y1 - Y0)) * 10) / 10; };
+        for (var gi = 0; gi <= 4; gi++) { var gv = lo + (hi - lo) * gi / 4; cp.yLab.push({ y: Y(gv) + 3, t: String(Math.round(gv * 10) / 10), gy: Y(gv) }); }
+        var mid = new Date((t0 + t1) / 2), fd = function (t) { var d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + '/' + String(d.getFullYear()).slice(2); };
+        cp.xLab = [{ x: X0, a: 'start', t: fd(t0) }, { x: (X0 + X1) / 2, a: 'middle', t: fd(mid.getTime()) }, { x: X1, a: 'end', t: fd(t1) }];
+        shown.forEach(function (x) {
+          var isDx = x.m.k === 'dx';
+          if (x.list.length > 1) cp.series.push({ d: x.list.map(function (q, i) { return (i ? 'L' : 'M') + X(q.d) + ' ' + Y(q.v); }).join(' '), c: x.m.c, w: isDx ? 2.6 : 2, dash: isDx ? '' : (x.m.k === 'rfm' ? '5 4' : '') });
+          x.list.forEach(function (q) { cp.pts.push({ cx: X(q.d), cy: Y(q.v), r: isDx ? 6.5 : 3.8, c: x.m.c, sw: isDx ? 2 : 1.2, st: isDx ? '#FFFFFF' : '#04111F' }); });
+        });
+      }
+      bodyPanel.cmp = cp;
+      bodyPanel.cmpHasChart = cp.hasChart; bodyPanel.cmpNoChart = !cp.hasChart;
+      var setS = function (o) { self.setState(o); };
+      var chip = function (on, label, fn) { return { label: label, pick: fn, bg: on ? 'rgba(34,211,238,0.18)' : 'rgba(255,255,255,0.05)', bd: on ? '#22D3EE' : 'rgba(148,163,209,0.3)', fg: on ? '#E6EEFF' : '#AEB9D4', pressed: on ? 'true' : 'false' }; };
+      bodyPanel.cmpMetrics = [['pct', 'Body fat %'], ['fat', 'Fat mass'], ['ffm', 'Fat-free mass']].map(function (x) { return chip(metric === x[0], x[1], function () { setS({ cmpM: x[0] }); }); });
+      bodyPanel.cmpViews = [chip(!useCal, 'As measured', function () { setS({ cmpCal: false }); }), chip(useCal, 'Matched to DEXA', function () { setS({ cmpCal: true }); })];
+      bodyPanel.cmpCalNote = !canCal ? (hasDx ? 'Matched to DEXA needs a tape, caliper or InBody reading within 2 weeks of a DEXA scan.' : 'Matched to DEXA needs at least one DEXA scan.') : (useCal ? 'Matched to DEXA (estimate): each method is shifted by its gap to your DEXA scan of ' + fmtShort(parseKey(gapInfo[Object.keys(gapInfo)[0]].dx)) + ', so all lines sit on the DEXA scale. The shape of each line does not change.' : '');
+      bodyPanel.cmpHasCalNote = !!bodyPanel.cmpCalNote;
+      bodyPanel.cmpLegend = M.filter(function (m) { return pts[m.k].length > 0; }).map(function (m) {
+        var off = !!hide[m.k], missing = useCal && m.k !== 'dx' && gap[m.k] === undefined;
+        return { name: m.name + (missing ? ' (no DEXA match)' : ''), c: m.c, op: off || missing ? '0.4' : '1', pressed: off ? 'false' : 'true',
+          toggle: function () { var h = {}; for (var k in hide) h[k] = hide[k]; if (h[m.k]) delete h[m.k]; else h[m.k] = true; setS({ cmpHide: h }); } };
+      });
+      // per-method summary
+      var goodDown = metric !== 'ffm', dirs = [];
+      bodyPanel.cmpRows = M.filter(function (m) { return pts[m.k].length > 0; }).map(function (m) {
+        var L = pts[m.k], a = L[0], b = L[L.length - 1], ch = L.length > 1 ? r1(b.v - a.v) : null, days = L.length > 1 ? Math.round((parseKey(b.d) - parseKey(a.d)) / 86400000) : 0;
+        var flat = ch !== null && Math.abs(ch) < (metric === 'pct' ? 0.3 : 0.5);
+        if (ch !== null) dirs.push({ name: m.name, dir: flat ? 0 : (ch < 0 ? -1 : 1) });
+        var perMo = ch !== null && days >= 14 ? r1(ch / days * 30.44) : null;
+        return { name: m.name, c: m.c, val: fmtV(adj(m.k, b.v)), date: fmtShort(parseKey(b.d)) + ', ' + parseKey(b.d).getFullYear() + ' \u00b7 ' + L.length + ' reading' + (L.length === 1 ? '' : 's'),
+          chg: ch === null ? 'Only one reading so far' : (flat ? 'About the same' : (ch < 0 ? '\u2193 ' + Math.abs(ch) : '\u2191 ' + ch) + dU) + ' since ' + fmtShort(parseKey(a.d)) + (perMo !== null && !flat ? ' (' + (perMo > 0 ? '+' : '') + perMo + dU + ' per month)' : ''),
+          chgC: ch === null || flat ? '#AEB9D4' : ((ch < 0) === goodDown ? '#34D399' : '#F87171'),
+          gap: m.k === 'dx' ? 'Reference method' : (gap[m.k] !== undefined ? 'Reads ' + (gap[m.k] > 0 ? gap[m.k] + dU + ' higher' : gap[m.k] < 0 ? Math.abs(gap[m.k]) + dU + ' lower' : 'the same') + ' than DEXA (' + fmtShort(parseKey(gapInfo[m.k].at)) + ' vs scan ' + fmtShort(parseKey(gapInfo[m.k].dx)) + ')' : (hasDx ? 'No reading within 2 weeks of a DEXA scan' : 'No DEXA scan yet')) };
+      });
+      bodyPanel.cmpHasRows = bodyPanel.cmpRows.length > 0;
+      var mName = metric === 'pct' ? 'body fat %' : metric === 'fat' ? 'fat mass' : 'fat-free mass';
+      if (dirs.length >= 2) {
+        var dn = dirs.filter(function (x) { return x.dir < 0; }), up = dirs.filter(function (x) { return x.dir > 0; }), fl = dirs.filter(function (x) { return x.dir === 0; });
+        var lead = dn.length === dirs.length ? 'All ' + dirs.length + ' methods with 2 or more readings show ' + mName + ' going down.' : up.length === dirs.length ? 'All ' + dirs.length + ' methods with 2 or more readings show ' + mName + ' going up.' :
+          (dn.length > up.length ? dn.length + ' of ' + dirs.length + ' methods show ' + mName + ' going down.' : up.length > dn.length ? up.length + ' of ' + dirs.length + ' methods show ' + mName + ' going up.' : 'The methods do not agree on the direction of ' + mName + '.');
+        var lst = function (arr) { return arr.map(function (x) { return x.name; }).join(', '); };
+        bodyPanel.cmpAgree = lead + (dn.length && dn.length < dirs.length ? '\nDown: ' + lst(dn) : '') + (up.length && up.length < dirs.length ? '\nUp: ' + lst(up) : '') + (fl.length ? '\nAbout the same: ' + lst(fl) : '') + '\nWhen different methods agree on the direction, the change is more likely real.';
+      } else bodyPanel.cmpAgree = 'Add a second reading with at least two methods to see whether they agree on the direction.';
+      bodyPanel.cmpFoot = 'Each method measures in its own way, so the numbers will not match each other. Compare each method with itself over time. Tape and RFM use your height, neck and waist; caliper uses skinfolds and age; InBody uses body water; DEXA uses low-dose X-ray.' + (metric !== 'pct' ? ' For tape, RFM and caliper, ' + mName + ' uses your scale weight from the same entry or within 7 days.' : '');
     })();
     // ---- uploaded reports (stored as artifact assets; the id lives in s.reports) ----
     (function () {
